@@ -1,19 +1,30 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Award, Building2, GraduationCap } from "lucide-react";
-import { profile, awards, fellowships } from "@/data/profile";
-import { Card, Section, meta } from "@/components/Site";
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowRight, Award, BookMarked, GraduationCap, Landmark, Radio, ExternalLink, MapPin, Phone, Mail, Linkedin, Globe, IdCard } from "lucide-react";
+import { profile, education, leadershipPrograms, affiliations, researchAreas, publications, experience, fellowships, memberships, awards, editorial } from "@/data/profile";
+import { Section, Card, Timeline, Placeholder, Reveal } from "@/components/Site";
+import { StudentForm } from "@/components/StudentForm";
+
+const title = "Prof. Lalit Kumar — Sr. Professor of Practice, BITS Pilani Hyderabad";
+const desc = "Prof. Lalit Kumar (FNAE, FIETE, FVEDAS, SMIEEE): Sr. Professor of Practice, EEE, BITS Pilani Hyderabad. Students can send him a message here.";
+const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;
 
 export const Route = createFileRoute("/")({
-  head: () => meta("Prof. Lalit Kumar — Sr. Professor of Practice, BITS Pilani Hyderabad", "Prof. Lalit Kumar (FNAE, FIETE, FVEDAS, SMIEEE): Sr. Professor of Practice, EEE, BITS Pilani Hyderabad; Editor IEEE; former Director MTRDC-DRDO."),
+  head: () => ({
+    meta: [
+      { title }, { name: "description", content: desc },
+      { property: "og:title", content: title }, { property: "og:description", content: desc },
+      { property: "og:type", content: "profile" }, { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Index,
 });
 
 function Index() {
   return (
     <>
-      <section className="bg-navy text-navy-foreground">
+      <section id="home" className="bg-navy text-navy-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-[auto_1fr] md:py-28">
-          <div className="fade-up mx-auto flex h-56 w-56 flex-col items-center justify-center rounded-full border-4 border-gold bg-primary text-center md:h-72 md:w-72">
+          <div className="fade-up mx-auto flex h-56 w-56 flex-col items-center justify-center rounded-full border-4 border-gold bg-primary text-center transition-transform duration-500 hover:scale-105 md:h-72 md:w-72">
             <span className="font-serif text-6xl font-bold text-gold">LK</span>
             <span className="mt-2 text-xs opacity-70">Photograph placeholder</span>
           </div>
@@ -23,31 +34,90 @@ function Index() {
             <p className="mt-3 text-lg tracking-widest text-gold">{profile.credentials.join(" · ")}</p>
             <p className="mt-6 text-lg">{profile.title}, {profile.department}</p>
             <p className="opacity-80">{profile.institution}</p>
-            <p className="mt-6 max-w-2xl opacity-85">
-              A senior scientist and academic leader in microwave and vacuum electron devices, with decades of
-              R&amp;D leadership at CSIR-CEERI and DRDO, and editorial service to IEEE electron devices journals.
-            </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/research" className="inline-flex items-center gap-2 rounded-md bg-gold px-5 py-3 font-bold text-navy transition hover:opacity-90">Explore Research <ArrowRight size={16} /></Link>
-              <Link to="/publications" className="inline-flex items-center gap-2 rounded-md border border-navy-foreground/40 px-5 py-3 font-bold transition hover:border-gold hover:text-gold">View Publications</Link>
+              <a href="#research" className="inline-flex items-center gap-2 rounded-md bg-gold px-5 py-3 font-bold text-navy transition hover:-translate-y-0.5">Explore Research <ArrowRight size={16} /></a>
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-md border border-navy-foreground/40 px-5 py-3 font-bold transition hover:border-gold hover:text-gold">Message the Professor</a>
             </div>
           </div>
         </div>
       </section>
 
-      <Section title="Leadership & Service">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {profile.roles.map((r) => (
-            <Card key={r}><Building2 className="text-gold" /><p className="mt-3 font-serif font-bold text-primary">{r}</p></Card>
+      <Section id="about" eyebrow="About" title="About the Professor">
+        <div className="space-y-5 text-lg leading-relaxed">
+          <p>His career spans scientific research at the Microwave Tube Division of CSIR-CEERI, Pilani, and leadership of MTRDC-DRDO, Bangalore, as Outstanding Scientist &amp; Director (2009–15). He later served as Chairman of CEPTAM-DRDO, Delhi (2016–18), before joining BITS Pilani, Hyderabad.</p>
+          <Placeholder>Add a personal biography / research philosophy here.</Placeholder>
+        </div>
+      </Section>
+
+      <Section id="academic" eyebrow="Academic Profile" title="Education & Affiliations" alt>
+        <div className="grid gap-5 md:grid-cols-2">
+          {education.map((e) => <Card key={e.degree}><GraduationCap className="text-gold" /><h3 className="mt-3 text-lg font-bold text-primary">{e.degree}</h3><p className="text-muted-foreground">{e.place}</p></Card>)}
+          <Card><Landmark className="text-gold" /><h3 className="mt-3 font-bold text-primary">Leadership Programmes</h3><ul className="mt-2 list-disc pl-5 text-sm text-muted-foreground">{leadershipPrograms.map((l) => <li key={l}>{l}</li>)}</ul></Card>
+        </div>
+        <h3 className="mb-6 mt-12 text-xl font-bold text-primary">Academic Affiliations</h3>
+        <Timeline items={affiliations} />
+      </Section>
+
+      <Section id="research" eyebrow="Research" title="Research Interests">
+        <div className="grid gap-5 md:grid-cols-3">
+          {researchAreas.map((r) => <Card key={r.title}><Radio className="text-gold" /><h3 className="mt-3 font-bold text-primary">{r.title}</h3><p className="mt-2 text-sm text-muted-foreground">{r.text}</p></Card>)}
+        </div>
+        <div className="mt-6"><Placeholder>Add research contributions and technical expertise.</Placeholder></div>
+      </Section>
+
+      <Section id="publications" eyebrow="Scholarship" title="Publications" alt>
+        <ol className="space-y-4">
+          {publications.map((p, i) => (
+            <li key={i}><Card className={p.placeholder ? "border-dashed" : ""}>
+              {p.placeholder && <p className="mb-2 text-xs font-bold uppercase tracking-wider text-gold">Placeholder entry</p>}
+              <h3 className="font-bold text-primary">{p.title}</h3>
+              <p className="mt-1 text-sm">{p.authors}</p>
+              <p className="text-sm italic text-muted-foreground">{p.venue}, {p.year}</p>
+              <a href={p.link} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary hover:text-gold">DOI / Link <ExternalLink size={14} /></a>
+            </Card></li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="experience" eyebrow="Professional Journey" title="Professional Experience"><Timeline items={experience} /></Section>
+
+      <Section id="memberships" eyebrow="Affiliations" title="Professional Memberships" alt>
+        <div className="grid gap-5 md:grid-cols-2">
+          {fellowships.map((f) => <Card key={f.abbr}><p className="font-serif text-2xl font-bold text-gold">{f.abbr}</p><p className="mt-2 text-primary">{f.name}</p></Card>)}
+        </div>
+        <p className="mt-6 text-muted-foreground"><span className="font-bold text-primary">Member: </span>{memberships.join(" · ")}</p>
+      </Section>
+
+      <Section id="awards" eyebrow="Recognition" title="Awards & Achievements">
+        <div className="grid gap-5 md:grid-cols-2">
+          {awards.map((a, i) => (
+            <Card key={i} className="flex gap-4"><Award className="shrink-0 text-gold" /><div>
+              {a.year && <p className="text-xs font-bold tracking-wider text-gold">{a.year}</p>}
+              <h3 className="font-bold text-primary">{a.title}</h3>
+              {a.note && <p className="mt-1 text-sm text-muted-foreground">{a.note}</p>}
+            </div></Card>
           ))}
         </div>
       </Section>
 
-      <Section title="At a Glance">
-        <div className="grid gap-5 md:grid-cols-3">
-          <Link to="/academic"><Card className="h-full"><GraduationCap className="text-gold" /><h3 className="mt-3 font-bold text-primary">Ph.D. (Physics)</h3><p className="mt-1 text-sm text-muted-foreground">BITS Pilani · Leadership programmes at NIAS, IIM & Harvard Kennedy School</p></Card></Link>
-          <Link to="/memberships"><Card className="h-full"><BookOpen className="text-gold" /><h3 className="mt-3 font-bold text-primary">{fellowships.length} Fellowships & Senior Membership</h3><p className="mt-1 text-sm text-muted-foreground">INAE, IETE, VEDA-S, IEEE</p></Card></Link>
-          <Link to="/awards"><Card className="h-full"><Award className="text-gold" /><h3 className="mt-3 font-bold text-primary">{awards.length} Awards & Honours</h3><p className="mt-1 text-sm text-muted-foreground">Including VEDA-S Lifetime Achievement Award 2024 and two DRDO Agni Awards</p></Card></Link>
+      <Section id="editorial" eyebrow="Journal Service" title="Editorial Responsibilities" alt>
+        <div className="grid gap-5 md:grid-cols-2">
+          {editorial.map((e) => <Card key={e.journal}><BookMarked className="text-gold" /><p className="mt-3 text-xs font-bold tracking-wider text-gold">{e.period}</p><h3 className="font-bold text-primary">{e.journal}</h3><p className="text-muted-foreground">{e.role}</p></Card>)}
+        </div>
+      </Section>
+
+      <Section id="contact" eyebrow="Students" title="Contact & Student Messages">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr]">
+          <Reveal><Card className="grid gap-3 text-sm">
+            <p className="flex gap-3"><MapPin size={18} className="shrink-0 text-gold" /><span>{profile.address.join(", ")}</span></p>
+            <a href={tel(profile.officePhone)} className="flex gap-3 hover:text-gold"><Phone size={18} className="text-gold" /> {profile.officePhone}</a>
+            <a href={tel(profile.mobile)} className="flex gap-3 hover:text-gold"><Phone size={18} className="text-gold" /> {profile.mobile}</a>
+            <p className="flex gap-3 text-muted-foreground"><Mail size={18} className="text-gold" /> Email: [to be added]</p>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex gap-3 hover:text-gold"><Linkedin size={18} className="text-gold" /> LinkedIn</a>
+            <a href={profile.orcid} target="_blank" rel="noreferrer" className="flex gap-3 hover:text-gold"><IdCard size={18} className="text-gold" /> ORCID</a>
+            <a href={profile.website} target="_blank" rel="noreferrer" className="flex gap-3 hover:text-gold"><Globe size={18} className="text-gold" /> drlalitkumar.com</a>
+          </Card></Reveal>
+          <StudentForm />
         </div>
       </Section>
     </>
