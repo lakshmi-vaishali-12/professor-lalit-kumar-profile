@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Menu, X, ArrowUp } from "lucide-react";
+import { Menu, X, ArrowUp, Moon, Sun } from "lucide-react";
 import { profile } from "@/data/profile";
 
 export const nav = [
-  { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "academic", label: "Academic" },
   { id: "research", label: "Research" },
@@ -28,6 +27,41 @@ function useActiveSection() {
   return active;
 }
 
+function ThemeToggle() {
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("theme");
+    setDark(saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  }, [dark]);
+
+  function toggleTheme() {
+    setDark((current) => {
+      const next = !current;
+      window.localStorage.setItem("theme", next ? "dark" : "light");
+      return next;
+    });
+  }
+
+  return (
+    <button
+      type="button"
+      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      aria-pressed={dark}
+      title={dark ? "Light theme" : "Dark theme"}
+      onClick={toggleTheme}
+      className="rounded-md p-2 transition hover:text-gold"
+    >
+      {dark ? <Sun size={20} /> : <Moon size={20} />}
+    </button>
+  );
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const active = useActiveSection();
@@ -44,7 +78,10 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <button aria-label="Toggle menu" className="xl:hidden" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        <div className="ml-2 flex items-center gap-1">
+          <ThemeToggle />
+          <button aria-label="Toggle menu" className="rounded-md p-2 transition hover:text-gold xl:hidden" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        </div>
       </div>
       {open && (
         <nav

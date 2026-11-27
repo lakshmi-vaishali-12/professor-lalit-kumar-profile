@@ -24,7 +24,7 @@ function Index() {
     <>
       <section id="home" className="bg-navy text-navy-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-[auto_1fr] md:py-28">
-          <div className="fade-up mx-auto flex h-56 w-56 flex-col items-center justify-center rounded-full border-4 border-gold bg-primary text-center transition-transform duration-500 hover:scale-105 md:h-72 md:w-72">
+          <div className="fade-up mx-auto flex h-56 w-56 flex-col items-center justify-center rounded-full border-4 border-gold bg-navy text-center transition-transform duration-500 hover:scale-105 md:h-72 md:w-72">
             <span className="font-serif text-6xl font-bold text-gold">LK</span>
             <span className="mt-2 text-xs opacity-70">Photograph placeholder</span>
           </div>
