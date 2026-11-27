@@ -33,6 +33,9 @@
   --font-serif: "Merriweather", Georgia, serif;
   --font-sans: "Lato", system-ui, sans-serif;
   --color-gold: var(--gold);
+  --color-teal: var(--teal);
+  --color-coral: var(--coral);
+  --color-sky: var(--sky);
   --color-navy: var(--navy);
   --color-navy-foreground: var(--navy-foreground);
   --radius-sm: calc(var(--radius) - 4px);
@@ -99,8 +102,16 @@
   --input: oklch(0.9 0.012 250);
   --ring: oklch(0.72 0.12 80);
   --gold: oklch(0.72 0.12 80);
+  --teal: oklch(0.52 0.12 190);
+  --coral: oklch(0.56 0.18 25);
+  --sky: oklch(0.52 0.14 250);
   --navy: oklch(0.24 0.07 260);
+  --navy-deep: oklch(0.18 0.065 260);
   --navy-foreground: oklch(0.96 0.01 85);
+  --gradient-hero:
+    radial-gradient(circle at 12% 25%, color-mix(in oklab, var(--teal) 32%, transparent), transparent 36%),
+    radial-gradient(circle at 88% 78%, color-mix(in oklab, var(--coral) 25%, transparent), transparent 34%),
+    linear-gradient(135deg, var(--navy-deep), var(--navy));
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -118,6 +129,9 @@
 
 .dark {
   color-scheme: dark;
+  --teal: oklch(0.76 0.12 190);
+  --coral: oklch(0.74 0.15 25);
+  --sky: oklch(0.76 0.12 250);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -168,8 +182,14 @@
   h1, h2, h3, h4 { font-family: var(--font-serif); }
 }
 
+@utility hero-surface {
+  background-color: var(--navy);
+  background-image: var(--gradient-hero);
+}
+
 @utility gold-rule {
-  display: block; width: 3.5rem; height: 2px; background: var(--gold);
+  display: block; width: 5rem; height: 3px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--coral), var(--teal));
 }
 
 @utility card-lift {

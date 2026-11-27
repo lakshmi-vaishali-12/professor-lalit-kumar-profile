@@ -7,6 +7,9 @@ import { StudentForm } from "@/components/StudentForm";
 const title = "Prof. Lalit Kumar — Sr. Professor of Practice, BITS Pilani Hyderabad";
 const desc = "Prof. Lalit Kumar (FNAE, FIETE, FVEDAS, SMIEEE): Sr. Professor of Practice, EEE, BITS Pilani Hyderabad. Students can send him a message here.";
 const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;
+const accentText = ["text-teal", "text-coral", "text-sky", "text-gold"] as const;
+const accentBorders = ["border-t-teal", "border-t-coral", "border-t-sky", "border-t-gold"] as const;
+const accentLeftBorders = ["border-l-teal", "border-l-coral", "border-l-sky", "border-l-gold"] as const;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,7 +25,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section id="home" className="bg-navy text-navy-foreground">
+      <section id="home" className="hero-surface text-navy-foreground">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-[auto_1fr] md:py-28">
           <div className="fade-up mx-auto flex h-56 w-56 flex-col items-center justify-center rounded-full border-4 border-gold bg-navy text-center transition-transform duration-500 hover:scale-105 md:h-72 md:w-72">
             <span className="font-serif text-6xl font-bold text-gold">LK</span>
@@ -36,7 +39,7 @@ function Index() {
             <p className="opacity-80">{profile.institution}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#research" className="inline-flex items-center gap-2 rounded-md bg-gold px-5 py-3 font-bold text-navy transition hover:-translate-y-0.5">Explore Research <ArrowRight size={16} /></a>
-              <a href="#contact" className="inline-flex items-center gap-2 rounded-md border border-navy-foreground/40 px-5 py-3 font-bold transition hover:border-gold hover:text-gold">Message the Professor</a>
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-md border-2 border-teal px-5 py-3 font-bold transition hover:-translate-y-0.5 hover:bg-teal hover:text-navy">Message the Professor</a>
             </div>
           </div>
         </div>
@@ -51,8 +54,8 @@ function Index() {
 
       <Section id="academic" eyebrow="Academic Profile" title="Education & Affiliations" alt>
         <div className="grid gap-5 md:grid-cols-2">
-          {education.map((e) => <Card key={e.degree}><GraduationCap className="text-gold" /><h3 className="mt-3 text-lg font-bold text-primary">{e.degree}</h3><p className="text-muted-foreground">{e.place}</p></Card>)}
-          <Card><Landmark className="text-gold" /><h3 className="mt-3 font-bold text-primary">Leadership Programmes</h3><ul className="mt-2 list-disc pl-5 text-sm text-muted-foreground">{leadershipPrograms.map((l) => <li key={l}>{l}</li>)}</ul></Card>
+          {education.map((e) => <Card key={e.degree} className="border-t-4 border-t-teal"><GraduationCap className="text-teal" /><h3 className="mt-3 text-lg font-bold text-primary">{e.degree}</h3><p className="text-muted-foreground">{e.place}</p></Card>)}
+          <Card className="border-t-4 border-t-coral"><Landmark className="text-coral" /><h3 className="mt-3 font-bold text-primary">Leadership Programmes</h3><ul className="mt-2 list-disc pl-5 text-sm text-muted-foreground">{leadershipPrograms.map((l) => <li key={l}>{l}</li>)}</ul></Card>
         </div>
         <h3 className="mb-6 mt-12 text-xl font-bold text-primary">Academic Affiliations</h3>
         <Timeline items={affiliations} />
@@ -60,7 +63,7 @@ function Index() {
 
       <Section id="research" eyebrow="Research" title="Research Interests">
         <div className="grid gap-5 md:grid-cols-3">
-          {researchAreas.map((r) => <Card key={r.title}><Radio className="text-gold" /><h3 className="mt-3 font-bold text-primary">{r.title}</h3><p className="mt-2 text-sm text-muted-foreground">{r.text}</p></Card>)}
+          {researchAreas.map((r, i) => <Card key={r.title} className={`border-t-4 ${accentBorders[i % accentBorders.length]!}`}><Radio className={accentText[i % accentText.length]!} /><h3 className="mt-3 font-bold text-primary">{r.title}</h3><p className="mt-2 text-sm text-muted-foreground">{r.text}</p></Card>)}
         </div>
         <div className="mt-6"><Placeholder>Add research contributions and technical expertise.</Placeholder></div>
       </Section>
@@ -83,7 +86,7 @@ function Index() {
 
       <Section id="memberships" eyebrow="Affiliations" title="Professional Memberships" alt>
         <div className="grid gap-5 md:grid-cols-2">
-          {fellowships.map((f) => <Card key={f.abbr}><p className="font-serif text-2xl font-bold text-gold">{f.abbr}</p><p className="mt-2 text-primary">{f.name}</p></Card>)}
+          {fellowships.map((f, i) => <Card key={f.abbr} className={`border-l-4 ${accentLeftBorders[i % accentLeftBorders.length]!}`}><p className={`font-serif text-2xl font-bold ${accentText[i % accentText.length]!}`}>{f.abbr}</p><p className="mt-2 text-primary">{f.name}</p></Card>)}
         </div>
         <p className="mt-6 text-muted-foreground"><span className="font-bold text-primary">Member: </span>{memberships.join(" · ")}</p>
       </Section>
@@ -91,7 +94,7 @@ function Index() {
       <Section id="awards" eyebrow="Recognition" title="Awards & Achievements">
         <div className="grid gap-5 md:grid-cols-2">
           {awards.map((a, i) => (
-            <Card key={i} className="flex gap-4"><Award className="shrink-0 text-gold" /><div>
+            <Card key={i} className="flex gap-4"><Award className={`shrink-0 ${accentText[i % accentText.length]!}`} /><div>
               {a.year && <p className="text-xs font-bold tracking-wider text-gold">{a.year}</p>}
               <h3 className="font-bold text-primary">{a.title}</h3>
               {a.note && <p className="mt-1 text-sm text-muted-foreground">{a.note}</p>}
@@ -102,7 +105,7 @@ function Index() {
 
       <Section id="editorial" eyebrow="Journal Service" title="Editorial Responsibilities" alt>
         <div className="grid gap-5 md:grid-cols-2">
-          {editorial.map((e) => <Card key={e.journal}><BookMarked className="text-gold" /><p className="mt-3 text-xs font-bold tracking-wider text-gold">{e.period}</p><h3 className="font-bold text-primary">{e.journal}</h3><p className="text-muted-foreground">{e.role}</p></Card>)}
+          {editorial.map((e, i) => <Card key={e.journal} className={`border-t-4 ${accentBorders[i % accentBorders.length]!}`}><BookMarked className={accentText[i % accentText.length]!} /><p className="mt-3 text-xs font-bold tracking-wider text-gold">{e.period}</p><h3 className="font-bold text-primary">{e.journal}</h3><p className="text-muted-foreground">{e.role}</p></Card>)}
         </div>
       </Section>
 

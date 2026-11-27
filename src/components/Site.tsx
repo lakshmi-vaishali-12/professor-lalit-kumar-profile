@@ -80,11 +80,21 @@ export function Header() {
         </nav>
         <div className="ml-2 flex items-center gap-1">
           <ThemeToggle />
-          <button aria-label="Toggle menu" className="rounded-md p-2 transition hover:text-gold xl:hidden" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+          <button
+            aria-label="Toggle services menu"
+            aria-expanded={open}
+            aria-controls="services-menu"
+            className="flex items-center gap-2 rounded-md border border-navy-foreground/25 px-3 py-2 text-sm font-bold transition hover:border-gold hover:text-gold xl:hidden"
+            onClick={() => setOpen(!open)}
+          >
+            <span>Services</span>{open ? <X size={19} /> : <Menu size={19} />}
+          </button>
         </div>
       </div>
       {open && (
         <nav
+          id="services-menu"
+          aria-label="Services"
           className="fade-up grid border-t border-navy-foreground/15 px-5 py-3 xl:hidden"
           onTouchStart={(e) => { touchX.current = e.touches[0]?.clientX ?? null; }}
           onTouchEnd={(e) => { const x = e.changedTouches[0]?.clientX; if (touchX.current !== null && x !== undefined && Math.abs(x - touchX.current) > 60) setOpen(false); }}
