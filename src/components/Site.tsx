@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X, ArrowUp, Moon, Sun } from "lucide-react";
 import { profile } from "@/data/profile";
+import bitsLogo from "@/assets/bits-logo.jpg.asset.json";
 
 export const nav = [
   { id: "about", label: "About" },
@@ -69,7 +70,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-navy text-navy-foreground">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-        <a href="#home" className="font-serif text-lg font-bold tracking-wide">Prof. Lalit Kumar</a>
+        <a href="#home" className="flex min-w-0 items-center gap-3 font-serif text-sm font-bold sm:text-lg">
+          <img src={bitsLogo.url} alt="BITS Pilani logo" width={64} height={64} className="h-12 w-12 shrink-0 rounded-sm object-contain sm:h-16 sm:w-16" />
+          <span>Prof. Lalit Kumar</span>
+        </a>
         <nav className="ml-auto hidden gap-1 xl:flex">
           {nav.map((n) => (
             <a key={n.id} href={`#${n.id}`} className={`relative rounded px-2.5 py-1.5 text-sm transition hover:text-gold ${active === n.id ? "text-gold" : "opacity-85"}`}>

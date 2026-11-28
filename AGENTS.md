@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Store uploaded page imagery as Lovable Assets pointers, with cropped source preparation outside the project; keep only the derived favicon in public so page media stays CDN-hosted.

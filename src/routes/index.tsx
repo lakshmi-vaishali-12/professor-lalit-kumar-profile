@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Award, BookMarked, GraduationCap, Landmark, Radio, ExternalLink, MapPin, Phone, Mail, Linkedin, Globe, IdCard } from "lucide-react";
 import { profile, education, leadershipPrograms, affiliations, researchAreas, publications, experience, fellowships, memberships, awards, editorial } from "@/data/profile";
-import { Section, Card, Timeline, Placeholder, Reveal } from "@/components/Site";
+import { Section, Card, Timeline, Placeholder, Reveal, nav } from "@/components/Site";
 import { StudentForm } from "@/components/StudentForm";
+import portrait from "@/assets/lalit-kumar.jpg.asset.json";
 
 const title = "Prof. Lalit Kumar — Sr. Professor of Practice, BITS Pilani Hyderabad";
 const desc = "Prof. Lalit Kumar (FNAE, FIETE, FVEDAS, SMIEEE): Sr. Professor of Practice, EEE, BITS Pilani Hyderabad. Students can send him a message here.";
@@ -26,11 +27,8 @@ function Index() {
   return (
     <>
       <section id="home" className="hero-surface text-navy-foreground">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-[auto_1fr] md:py-28">
-          <div className="fade-up mx-auto flex h-56 w-56 flex-col items-center justify-center rounded-full border-4 border-gold bg-navy text-center transition-transform duration-500 hover:scale-105 md:h-72 md:w-72">
-            <span className="font-serif text-6xl font-bold text-gold">LK</span>
-            <span className="mt-2 text-xs opacity-70">Photograph placeholder</span>
-          </div>
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 md:grid-cols-[auto_1fr] md:gap-12 md:py-14">
+          <img src={portrait.url} alt="Prof. Lalit Kumar" width={637} height={637} fetchPriority="high" className="fade-up mx-auto h-56 w-56 rounded-full border-4 border-gold object-cover transition-transform duration-500 hover:scale-105 md:h-72 md:w-72" />
           <div className="fade-up">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold">Faculty Profile</p>
             <h1 className="mt-3 text-4xl font-bold md:text-6xl">Prof. LALIT KUMAR</h1>
@@ -43,6 +41,15 @@ function Index() {
             </div>
           </div>
         </div>
+        <nav aria-label="Homepage services" className="border-t border-border bg-background text-foreground">
+          <div className="mx-auto grid max-w-7xl grid-cols-3 px-5 py-4 sm:grid-cols-5 xl:grid-cols-9">
+            {nav.map((service, i) => (
+              <a key={service.id} href={`#${service.id}`} className={`flex min-h-12 items-center justify-center px-2 py-3 text-sm font-bold transition hover:bg-secondary ${accentText[i % accentText.length] ?? "text-gold"}`}>
+                {service.label}
+              </a>
+            ))}
+          </div>
+        </nav>
       </section>
 
       <Section id="about" eyebrow="About" title="About the Professor">
