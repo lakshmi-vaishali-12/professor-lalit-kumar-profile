@@ -69,10 +69,9 @@ export function Header() {
   const touchX = useRef<number | null>(null);
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-navy text-navy-foreground">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-        <a href="#home" className="flex min-w-0 items-center gap-3 font-serif text-sm font-bold sm:text-lg">
-          <img src={deptLogo.url} alt="BITS Pilani Hyderabad Campus — Department of Electrical and Electronics Engineering" width={1001} height={232} className="h-9 w-auto shrink-0 rounded-sm bg-white p-1 object-contain ring-1 ring-white/25 sm:h-12 lg:h-14" />
-          <span>Prof. Lalit Kumar</span>
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
+        <a href="#home" aria-label="BITS Pilani Hyderabad Campus — Department of Electrical and Electronics Engineering, home" className="flex min-w-0 items-center">
+          <img src={deptLogo.url} alt="BITS Pilani Hyderabad Campus — Department of Electrical and Electronics Engineering" width={1001} height={232} className="h-14 w-auto shrink-0 rounded-sm bg-white p-1.5 object-contain ring-1 ring-white/25 sm:h-16 lg:h-20" />
         </a>
         <nav className="ml-auto hidden gap-1 xl:flex">
           {nav.map((n) => (
