@@ -8,6 +8,13 @@
       "when": 1795705278224,
       "tag": "0000_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795878204962,
+      "tag": "0001_tighten_student_messages_insert",
+      "breakpoints": true
     }
   ]
 }
