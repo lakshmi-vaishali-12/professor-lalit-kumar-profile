@@ -3,5 +3,4 @@
 - [x] Arrange all nine services side by side beneath the homepage introduction, wrapping on smaller screens.
 - [x] Verify images and service navigation on desktop and mobile.
 - [x] Remove the "Prof. Lalit Kumar" name from the header and enlarge the department logo.
-- [ ] Find out what the user wanted after "and in te…" in the cut-off message.
-- [ ] Remove the "Faculty Profile" label from the homepage hero.
+- [x] Remove the "Faculty Profile" label from the homepage hero.
