@@ -11,6 +11,12 @@ const tel = (n: string) => `tel:${n.replace(/\s/g, "")}`;
 const accentText = ["text-teal", "text-coral", "text-sky", "text-gold"] as const;
 const accentBorders = ["border-t-teal", "border-t-coral", "border-t-sky", "border-t-gold"] as const;
 const accentLeftBorders = ["border-l-teal", "border-l-coral", "border-l-sky", "border-l-gold"] as const;
+const serviceHighlights = [
+  "border-teal/50 bg-teal/20 hover:bg-teal/35 focus-visible:ring-teal",
+  "border-coral/50 bg-coral/20 hover:bg-coral/35 focus-visible:ring-coral",
+  "border-sky/50 bg-sky/20 hover:bg-sky/35 focus-visible:ring-sky",
+  "border-gold/50 bg-gold/25 hover:bg-gold/40 focus-visible:ring-gold",
+] as const;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,10 +47,10 @@ function Index() {
             </div>
           </div>
         </div>
-        <nav aria-label="Homepage services" className="border-t border-border bg-background text-foreground">
-          <div className="mx-auto grid max-w-7xl grid-cols-3 px-5 py-4 sm:grid-cols-5 xl:grid-cols-9">
+        <nav aria-label="Homepage services" className="border-y border-border bg-secondary text-foreground">
+          <div className="mx-auto flex max-w-7xl flex-nowrap gap-2 overflow-x-auto px-5 py-4">
             {nav.map((service, i) => (
-              <a key={service.id} href={`#${service.id}`} className={`flex min-h-12 items-center justify-center px-2 py-3 text-sm font-bold transition hover:bg-secondary ${accentText[i % accentText.length] ?? "text-gold"}`}>
+              <a key={service.id} href={`#${service.id}`} className={`flex min-h-12 flex-1 shrink-0 items-center justify-center whitespace-nowrap rounded-md border px-2 py-3 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${serviceHighlights[i % serviceHighlights.length] ?? serviceHighlights[0]}`}>
                 {service.label}
               </a>
             ))}
