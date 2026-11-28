@@ -36,8 +36,7 @@ function Index() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 md:grid-cols-[auto_1fr] md:gap-12 md:py-14">
           <img src={portrait.url} alt="Prof. Lalit Kumar" width={637} height={637} fetchPriority="high" className="fade-up mx-auto h-56 w-56 rounded-full border-4 border-gold object-cover transition-transform duration-500 hover:scale-105 md:h-72 md:w-72" />
           <div className="fade-up">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold">Faculty Profile</p>
-            <h1 className="mt-3 text-4xl font-bold md:text-6xl">Prof. LALIT KUMAR</h1>
+            <h1 className="text-4xl font-bold md:text-6xl">Prof. LALIT KUMAR</h1>
             <p className="mt-3 text-lg tracking-widest text-gold">{profile.credentials.join(" · ")}</p>
             <p className="mt-6 text-lg">{profile.title}, {profile.department}</p>
             <p className="opacity-80">{profile.institution}</p>
