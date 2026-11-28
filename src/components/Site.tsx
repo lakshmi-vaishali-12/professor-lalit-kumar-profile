@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X, ArrowUp, Moon, Sun } from "lucide-react";
 import { profile } from "@/data/profile";
-import bitsLogo from "@/assets/bits-logo.jpg.asset.json";
+import deptLogo from "@/assets/eee-dept-logo.png.asset.json";
 
 export const nav = [
   { id: "about", label: "About" },
@@ -71,7 +71,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-border bg-navy text-navy-foreground">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
         <a href="#home" className="flex min-w-0 items-center gap-3 font-serif text-sm font-bold sm:text-lg">
-          <img src={bitsLogo.url} alt="BITS Pilani logo" width={64} height={64} className="h-12 w-12 shrink-0 rounded-sm object-contain sm:h-16 sm:w-16" />
+          <img src={deptLogo.url} alt="BITS Pilani Hyderabad Campus — Department of Electrical and Electronics Engineering" width={1001} height={232} className="h-9 w-auto shrink-0 rounded-sm bg-white p-1 object-contain ring-1 ring-white/25 sm:h-12 lg:h-14" />
           <span>Prof. Lalit Kumar</span>
         </a>
         <nav className="ml-auto hidden gap-1 xl:flex">
@@ -88,10 +88,10 @@ export function Header() {
             aria-label="Toggle services menu"
             aria-expanded={open}
             aria-controls="services-menu"
-            className="flex items-center gap-2 rounded-md border border-navy-foreground/25 px-3 py-2 text-sm font-bold transition hover:border-gold hover:text-gold xl:hidden"
+            className="rounded-md border border-navy-foreground/25 p-2 transition hover:border-gold hover:text-gold xl:hidden"
             onClick={() => setOpen(!open)}
           >
-            <span>Services</span>{open ? <X size={19} /> : <Menu size={19} />}
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
